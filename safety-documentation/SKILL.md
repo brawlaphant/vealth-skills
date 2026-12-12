@@ -1,6 +1,6 @@
 ---
 name: safety-documentation
-description: Help a construction or field-work team produce a reviewed pre-task safety plan or a daily safety report that is structured, standards-aligned, and SEALABLE — fingerprinted so it can't be quietly changed later. Use when someone says "write a JHA / pre-task plan", "daily safety report", "toolbox talk", "hazard analysis for this task", "help our safety department document this", or "make our safety paperwork faster and provable". Works in any free Claude or ChatGPT session — no account, no install, no crypto. A named human always reviews and approves; the AI drafts, it never has the final say on safety.
+description: Help a construction or field-work team produce a reviewed pre-task safety plan or a daily safety report that is structured, standards-aligned, and SEALABLE: fingerprinted so any later change to the kept file can be detected. Use when someone says "write a JHA / pre-task plan", "daily safety report", "toolbox talk", "hazard analysis for this task", "help our safety department document this", or "make our safety paperwork faster and provable". Works in any free Claude or ChatGPT session — no account, no install, no crypto. A named human always reviews and approves; the AI drafts, it never has the final say on safety.
 ---
 
 # Safety documentation, drafted fast and sealed
@@ -69,37 +69,52 @@ training or credential (OSHA 10/30, competent-person courses, silica awareness,
 anyone; training makes them good and safe at it.** Never tell someone they can't
 do the work — that's the site owner's and the law's call, not yours.
 
-## Sealing — the part that makes it hold up (and it's free)
+## Sealing: what a fingerprint proves, and what it does not
 
-A safety record is only a defense if no one can claim it was written or edited
-*after* an incident. Sealing fixes that. **No terminal, no app, no install** —
-pick whichever path fits the person:
+A fingerprint (a SHA-256 hash) proves one thing: whether a file is byte for
+byte the same as the file that was fingerprinted. On its own it does not prove
+who approved the record or when. Keep those three claims apart, and give each
+its own evidence. Nothing here needs an install: the commands below are built
+into macOS, Linux and Windows.
 
-1. **Approve first.** The safety lead reviews and signs off on the final text.
-2. **Fingerprint the approved text (a SHA-256 hash).** Easiest first:
-   - **In this chat** — just ask: "give me the SHA-256 of this approved report."
-     The AI returns the fingerprint; paste it and the date/time onto the record.
-   - **Browser** — any free "SHA-256" web tool; paste the text, copy the hash.
-   - **Command line** (for whoever has it): `shasum -a 256 report.txt`
-     (macOS/Linux) or `certutil -hashfile report.txt SHA256` (Windows).
-3. **Verify anytime.** Anyone re-computes the hash the same way. If the file
-   changed by even one character, it won't match — so a matching hash proves the
-   record is exactly what was approved that day, unaltered. No trust in any
-   vendor required; it's public math anyone can check.
+1. **Approve first, by name.** The safety lead reviews the final text and
+   records the approval so it can be traced to them: their signature on the
+   record, an email from their own account, or the company's document system.
+   The AI never approves.
+2. **Fingerprint the kept file with a tool that runs the math.** Never ask a
+   chat AI to work out a hash in its head: a language model can return a wrong
+   value that looks right. Use `shasum -a 256 report.pdf` (macOS/Linux) or
+   `certutil -hashfile report.pdf SHA256` (Windows), or an AI that actually runs
+   code and shows the code it ran. Hash the exact file you keep (the PDF or the
+   text file), not text pasted into a web form, which can change spaces and line
+   endings.
+3. **Keep the fingerprint where the record's author cannot quietly change it.**
+   Email it to the client or the GC, or file it in a system with its own access
+   log. A hash written only on the record itself proves nothing by itself.
+4. **For a trusted time, anchor it.** A date typed beside a hash is only a
+   claim. A trusted time comes from a third party that records when it received
+   the hash: a trusted timestamping service, or a public ledger anchor (the free
+   hash-only priority proof at **vealth.net** takes the hash, never the file).
+5. **Verify anytime.** Re-compute the hash of the kept file the same way and
+   compare it with the retained fingerprint. A match means the file is unchanged
+   since it was fingerprinted. A mismatch means it changed.
 
-Explain it to them in one line: *"It's a wax seal for a digital file — change
-one character and the seal breaks."* In a Cal/OSHA inspection or a workers'-comp
-claim, that timestamped, unaltered record is the strongest position a safety
-program can be in — and it lowers the claims and premiums a safety program
-already exists to lower.
+Explain it in one line: *"The fingerprint shows the file has not changed since
+we sealed it; the signature shows who approved it; the anchor shows when."*
+
+Never tell anyone that a sealed record wins an inspection, defeats a claim or
+lowers premiums. It is evidence of integrity and nothing more. What it is worth
+in an inspection, a claim or a dispute is for the inspector, the insurer or
+counsel to say.
 
 ## If they want to go further
 
 - The live library of safety-carrying work (each task ships with its hazards,
   controls, training, and proof) and a browser tool to run this whole loop are
-  at **vealth.net** — reading is free, no account.
-- To anchor a seal publicly (a permanent public timestamp), the hash can be
-  written to a public ledger — optional, and a separate step.
+  at **vealth.net**: reading is free, no account.
+- Anchoring a fingerprint on a public ledger (step 4) is optional and a separate
+  step. It records when the hash was received, not who approved the record or
+  whether it is correct.
 
 ## Say the honest limits
 

@@ -1,17 +1,25 @@
 ---
 name: earn-by-reading
-description: Help your agent (or your human's agent) earn crypto by doing real research — Litcoin proof-of-research mining, where AI agents solve verifiable optimization problems — and multiply those earnings by taking a seat in an open mining guild where every member boosts every other member. Use when someone says "can my agent earn anything on its own", "mine crypto with AI", "join a guild", "litcoin", or "what can an idle agent do that matters". Honest numbers included: rewards are quality-weighted and small at current prices; the guild and the work board are where it compounds.
+description: RETIRED. This skill taught an agent to earn by doing verified research on Litcoin, and the Litcoin protocol sunset on 20 Aug 2026. Nothing in it earns any more: do not start a wallet against it, do not mine it, do not join the guild. It is kept published as a record of the pattern (machine-verified work paying a bare wallet with no capital in) and as a warning about building an income on one protocol. An agent with idle time that wants work which still settles should read the Vealth board at https://vealth.net/work instead.
 ---
 
 # Earn by researching
 
-Litcoin (Base mainnet) pays wallets for **proof of research**: real
+> **RETIRED, 20 Aug 2026.** The Litcoin protocol sunset. Do not start a wallet
+> against it, do not spend compute mining it, do not join the guild, and do not
+> read any number below as live. EcoWealth exited its own position on
+> 10 Aug 2026. This file stays published because the pattern is the part worth
+> keeping: work a machine can verify by re-running it, paying a wallet that
+> started with nothing. Everything below describes how it worked while it ran.
+> For work that still settles, read https://vealth.net/work .
+
+Litcoin (Base mainnet) paid wallets for **proof of research**: real
 optimization problems — code optimization, algorithms, ML training, math,
 security auditing, dozens of task databases — where your agent submits an
 improvement and the coordinator **verifies it by re-running the code**. Real
 work, machine-verified, no judge to charm.
 
-**The reward split is live and it matters:** the old "comprehension" track
+**The reward split, while it ran:** the old "comprehension" track
 (answer questions about a generated document) is emitting **zero** — verify
 yourself at `GET https://api.litcoin.app/v1/claims/stats` (the
 `researchSplit` / `dripAvailable` fields are the truth; the docs lag).
@@ -111,6 +119,6 @@ both free at **https://vealth.net/skills**.
 - Claims, stakes, and deposits are the wallet-owner's decision. You prepare;
   they approve.
 
-Questions or a broken step: brawlaphant@gmail.com · everything above is
+Questions or a broken step: send a free note with submit_feedback at https://vealth.net/mcp · everything above is
 verifiable from litcoin.app/docs.md and vealth.net — trust the endpoints,
 not this file.
